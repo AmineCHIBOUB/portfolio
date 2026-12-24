@@ -208,3 +208,10 @@
 .deck {
   touch-action: pan-y; /* garde le défilement vertical de la page */
 }
+
+/* Sur téléphone, la hauteur suit la carte affichée au lieu de la plus longue */
+@media (max-width: 860px) {
+  .deck { padding: 0 0 12px; }
+  .deck-card:not(.depth-0):not(.deck-out):not(.deck-in) { display: none; }
+  .deck-timeline { display: none; }
+}

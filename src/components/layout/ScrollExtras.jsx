@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { FaArrowUp } from 'react-icons/fa';
+import { useLangue } from '../../lib/langue.jsx';
 import './ScrollExtras.css';
 
 // Barre de progression de lecture en haut de l'écran + bouton « Retour en haut »
 const ScrollExtras = () => {
+  const { t } = useLangue();
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
 
@@ -34,11 +36,11 @@ const ScrollExtras = () => {
       <button
         type="button"
         className={`back-to-top${showTop ? ' visible' : ''}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Retour en haut de la page"
+        onClick={() => window.scrollTo({ top: 0 })}
+        aria-label={t.ui.haut}
         tabIndex={showTop ? 0 : -1}
       >
-        <FaArrowUp />
+        <FaArrowUp aria-hidden="true" />
       </button>
     </>
   );

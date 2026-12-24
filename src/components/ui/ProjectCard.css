@@ -65,7 +65,7 @@
 }
 
 .project-company {
-  color: var(--accent-primary);
+  color: var(--accent-texte);
   font-weight: 600;
 }
 
@@ -75,7 +75,6 @@
 }
 
 .project-missions h4,
-.project-result h4,
 .project-stack h4 {
   font-size: 1rem;
   font-weight: 600;
@@ -101,19 +100,6 @@
   position: absolute;
   left: 0;
   color: var(--accent-primary);
-}
-
-.project-result {
-  margin-bottom: var(--spacing-lg);
-}
-
-.result-highlight {
-  background: var(--accent-glow);
-  border-left: 4px solid var(--accent-primary);
-  padding: var(--spacing-md);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-weight: 500;
 }
 
 .project-stack {

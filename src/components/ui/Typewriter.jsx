@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import './Typewriter.css';
 
 // Écrit chaque texte lettre par lettre, le laisse affiché, l'efface puis passe au suivant
 const Typewriter = ({ words, typeSpeed = 70, deleteSpeed = 35, pause = 1800 }) => {
@@ -34,7 +33,8 @@ const Typewriter = ({ words, typeSpeed = 70, deleteSpeed = 35, pause = 1800 }) =
   if (reduceMotion) return <span className="typewriter-text">{words.join(' • ')}</span>;
 
   return (
-    <span className="typewriter" aria-label={words.join(', ')}>
+    <span className="typewriter">
+      <span className="visually-hidden">{words.join(', ')}</span>
       <span className="typewriter-text" aria-hidden="true">{text}</span>
       <span className="typewriter-cursor" aria-hidden="true">|</span>
     </span>

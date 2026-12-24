@@ -5,7 +5,7 @@
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: var(--spacing-lg);
 }
 
@@ -41,6 +41,15 @@
 @media (max-width: 768px) {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+  }
+
+  .stat-item {
+    padding: var(--spacing-md);
+  }
+
+  .stat-item:last-child {
+    grid-column: 1 / -1;
   }
 
   .stat-value {

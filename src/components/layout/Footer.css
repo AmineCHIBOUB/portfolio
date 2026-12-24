@@ -94,8 +94,8 @@
   font-size: 0.9rem;
 }
 
-.footer-availability {
-  color: var(--accent-primary);
+.footer-bottom a {
+  color: var(--accent-texte);
 }
 
 @media (max-width: 768px) {

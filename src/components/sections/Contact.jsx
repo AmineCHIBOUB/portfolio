@@ -1,215 +1,97 @@
 import React, { useState } from 'react';
-import { contact, personalInfo } from '../../data/portfolioData';
-import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaCopy, FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt, FaTrain } from 'react-icons/fa';
+import { email } from '../../data/coordonnees';
+import { github, linkedin } from '../../data/projets';
+import { useLangue } from '../../lib/langue.jsx';
 import './Contact.css';
 
+const VIDE = { name: '', email: '', phone: '', subject: '', message: '', _gotcha: '' };
+
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isError, setIsError] = useState(false);
+  const { t } = useLangue();
+  const c = t.contact;
+  const [form, setForm] = useState(VIDE);
+  const [etat, setEtat] = useState('repos'); // repos, envoi, ok, ko
+  const [copie, setCopie] = useState(false);
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e) => {
+  const envoyer = async (e) => {
     e.preventDefault();
-    setIsError(false);
-    
+    if (etat === 'envoi') return;
+    setEtat('envoi');
     try {
-      const response = await fetch("https://formspree.io/f/xaqdenkn", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(formData)
+      const r = await fetch('https://formspree.io/f/xaqdenkn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(form),
+        signal: AbortSignal.timeout(15000),
       });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-        setFormData({ 
-          name: '', 
-          email: '', 
-          phone: '', 
-          subject: '', 
-          message: '' 
-        });
-        setTimeout(() => setIsSubmitted(false), 5000);
-      } else {
-        const data = await response.json();
-        console.error("Formspree error:", data);
-        setIsError(true);
-      }
-    } catch (error) {
-      console.error("Network error:", error);
-      setIsError(true);
+      if (!r.ok) throw new Error(String(r.status));
+      setForm(VIDE);
+      setEtat('ok');
+    } catch {
+      setEtat('ko'); // le texte saisi reste dans le formulaire
     }
   };
+  const copier = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopie(true);
+      setTimeout(() => setCopie(false), 2500);
+    } catch { /* copie bloquée : l'adresse reste lisible à côté */ }
+  };
+  const champ = (name, label, props = {}, facultatif = false) => (
+    <div className="form-group">
+      <label htmlFor={name}>{label}{facultatif && <span> ({c.facultatif})</span>}</label>
+      <input id={name} name={name} value={form[name]} onChange={change} required={!facultatif} maxLength={150} {...props} />
+    </div>
+  );
 
   return (
     <section id="contact" className="contact">
       <div className="container">
-        <h2 className="section-title">Contact</h2>
-        
+        <h2 className="section-title">{c.titre}</h2>
+        <p className="contact-intro">{c.intro}</p>
         <div className="contact-grid">
-          
           <div className="contact-info card">
-            <h3 className="contact-info-title">Restons en contact</h3>
-            
+            <h3 className="contact-info-title">{c.infos}</h3>
             <div className="contact-details">
-              
-              <div className="contact-detail-item">
-                <FaEnvelope className="contact-icon" />
-                <div>
-                  <span className="contact-label">Email</span>
-                  <a href={`mailto:${contact.email}`} className="contact-value">
-                    {contact.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="contact-detail-item">
-                <FaMapMarkerAlt className="contact-icon" />
-                <div>
-                  <span className="contact-label">Localisation</span>
-                  <span className="contact-value">{contact.location}</span>
-                </div>
-              </div>
-
-              <div className="contact-detail-item">
-                <span className="contact-icon">📍</span>
-                <div>
-                  <span className="contact-label">Mobilité</span>
-                  <span className="contact-value">{contact.mobility}</span>
-                </div>
-              </div>
-
+              <div className="contact-detail-item"><FaEnvelope className="contact-icon" aria-hidden="true" />
+                <div><span className="contact-label">{c.email}</span><a href={`mailto:${email}`} className="contact-value">{email}</a>
+                  <button type="button" className="copy-btn" onClick={copier}><FaCopy aria-hidden="true" /> <span aria-live="polite">{copie ? t.ui.copie : t.ui.copier}</span></button></div></div>
+              <div className="contact-detail-item"><FaMapMarkerAlt className="contact-icon" aria-hidden="true" /><div><span className="contact-label">{c.lieu}</span><span className="contact-value">{t.lieu}</span></div></div>
+              <div className="contact-detail-item"><FaTrain className="contact-icon" aria-hidden="true" /><div><span className="contact-label">{c.mobilite}</span><span className="contact-value">{t.mobilite}</span></div></div>
             </div>
-
-            <div className="contact-social">
-              <h4>Réseaux</h4>
-              <div className="social-links">
-                <a 
-                  href={personalInfo.linkedin} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="social-link"
-                >
-                  <FaLinkedin /> LinkedIn
-                </a>
-                <a 
-                  href={personalInfo.github} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="social-link"
-                >
-                  <FaGithub /> GitHub
-                </a>
-              </div>
+            <div className="social-links">
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="social-link"><FaLinkedin aria-hidden="true" /> LinkedIn</a>
+              <a href={github} target="_blank" rel="noopener noreferrer" className="social-link"><FaGithub aria-hidden="true" /> GitHub</a>
             </div>
-
           </div>
-
           <div className="contact-form-container card">
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <h3 className="form-title">Envoyez-moi un message</h3>
-              
-              <div className="form-group">
-                <label htmlFor="name">Nom complet *</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder="Votre nom"
-                />
-              </div>
-
+            <form className="contact-form" onSubmit={envoyer}>
+              <h3 className="form-title">{c.formulaire}</h3>
+              {champ('name', c.nom, { autoComplete: 'name' })}
               <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="email">Email *</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="votre@email.com"
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="phone">Téléphone</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Optionnel"
-                  />
-                </div>
+                {champ('email', c.votreEmail, { type: 'email', autoComplete: 'email' })}
+                {champ('phone', c.telephone, { type: 'tel', autoComplete: 'tel' }, true)}
               </div>
-
+              {champ('subject', c.sujet)}
               <div className="form-group">
-                <label htmlFor="subject">Sujet *</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  placeholder="Objet de votre message"
-                />
+                <label htmlFor="message">{c.message}</label>
+                <textarea id="message" name="message" rows="5" maxLength={5000} value={form.message} onChange={change} required></textarea>
               </div>
-
-              <div className="form-group">
-                <label htmlFor="message">Message *</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows="5"
-                  placeholder="Votre message..."
-                ></textarea>
+              {/* piège à robots : invisible, une personne ne le remplit pas */}
+              <input className="piege" name="_gotcha" value={form._gotcha} onChange={change} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <button type="submit" className="btn btn-primary form-submit" disabled={etat === 'envoi'}>{etat === 'envoi' ? c.envoi : c.envoyer}</button>
+              <div role="status">
+                {etat === 'ok' && <p className="form-success">{c.ok}</p>}
+                {etat === 'ko' && <p className="form-error">{c.ko}</p>}
               </div>
-
-              <button type="submit" className="btn btn-primary form-submit">
-                Envoyer le message
-              </button>
-
-              {isSubmitted && (
-                <div className="form-success">
-                  ✅ Message envoyé ! Je vous répondrai dans les plus brefs délais.
-                </div>
-              )}
-
-              {isError && (
-                <div className="form-error">
-                  ❌ Une erreur est survenue. Veuillez réessayer ou m'envoyer un email directement.
-                </div>
-              )}
+              <p className="form-prive">{c.prive}</p>
             </form>
           </div>
-          
-        </div> 
-      </div> 
+        </div>
+      </div>
     </section>
   );
 };

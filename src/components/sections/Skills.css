@@ -27,13 +27,15 @@
   font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: var(--spacing-md);
-  color: var(--accent-primary);
+  color: var(--accent-texte);
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
 }
 
 .skill-items {
+  list-style: none;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-xs);

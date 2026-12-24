@@ -1,85 +1,75 @@
-import React, { useState, useEffect } from 'react';
-import { personalInfo } from '../../data/portfolioData';
-import { FaLinkedin, FaGithub, FaEnvelope, FaBars, FaTimes } from 'react-icons/fa';
+import React, { useEffect, useRef, useState } from 'react';
+import { FaBars, FaTimes } from 'react-icons/fa';
+import { useLangue } from '../../lib/langue.jsx';
+import Social from './Social';
 import './Header.css';
 
+const SECTIONS = ['about', 'projects', 'realisations', 'skills', 'journey', 'contact'];
+
 const Header = () => {
+  const { t, changer } = useLangue();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
-
-  const navItems = [
-    { name: 'À propos', href: '#about' },
-    { name: 'Expériences', href: '#projects' },
-    { name: 'Réalisations', href: '#realisations' },
-    { name: 'Compétences', href: '#skills' },
-    { name: 'Parcours', href: '#journey' },
-    { name: 'Contact', href: '#contact' }
-  ];
+  const [active, setActive] = useState('');
+  const bouton = useRef(null);
 
   useEffect(() => {
     // Section active : la dernière dont le haut a dépassé le tiers supérieur de l'écran
-    const ids = navItems.map((item) => item.href.slice(1));
-    const handleScroll = () => {
+    const onScroll = () => {
       setIsScrolled(window.scrollY > 50);
       const line = window.innerHeight / 3;
       let current = '';
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
+      SECTIONS.forEach((id) => {
+        if (document.getElementById(id)?.getBoundingClientRect().top <= line) current = id;
       });
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setActiveSection(atBottom ? ids[ids.length - 1] : current);
+      setActive(atBottom ? 'contact' : current);
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  return (
-    <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="header-container">
-        <a href="#hero" className="logo">
-          <img 
-            src="/images/logo_AC.png" 
-            alt="CHIBOUB Amine" 
-            className="logo-image"
-          />
-        </a>
+  // Menu ouvert : la page ne défile plus derrière, et Échap le ferme
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setIsMenuOpen(false);
+      bouton.current?.focus();
+    };
+    document.body.classList.add('menu-ouvert');
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.classList.remove('menu-ouvert');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isMenuOpen]);
 
-        <nav className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
+  return (
+    <header className={`header${isScrolled || isMenuOpen ? ' scrolled' : ''}`}>
+      <div className="header-container">
+        <a href="#hero" className="logo" onClick={() => setIsMenuOpen(false)}>
+          <img src="/images/logo_AC.png" alt={t.ui.accueil} width="56" height="45" className="logo-image" />
+        </a>
+        <nav id="menu" className={`nav-menu${isMenuOpen ? ' active' : ''}`} aria-label={t.ui.menu}>
           <ul className="nav-list">
-            {navItems.map((item) => (
-              <li key={item.name} className="nav-item">
-                <a
-                  href={item.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={activeSection === item.href.slice(1) ? 'active' : undefined}
-                  aria-current={activeSection === item.href.slice(1) ? 'true' : undefined}
-                >
-                  {item.name}
+            {SECTIONS.map((id) => (
+              <li key={id} className="nav-item">
+                <a href={`#${id}`} onClick={() => setIsMenuOpen(false)} className={active === id ? 'active' : undefined} aria-current={active === id ? 'true' : undefined}>
+                  {t.menu[id]}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-
-        <div className="nav-social">
-          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
-            <FaLinkedin />
-          </a>
-          <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
-            <FaGithub />
-          </a>
-          <a href={`mailto:${personalInfo.email}`}>
-            <FaEnvelope />
-          </a>
+        <div className="header-actions">
+          <button type="button" className="lang-btn" onClick={changer} aria-label={t.ui.langue} lang={t.code === 'fr' ? 'en' : 'fr'}>{t.ui.codeLangue}</button>
+          <Social className="nav-social" />
+          <button ref={bouton} type="button" className="mobile-menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-expanded={isMenuOpen} aria-controls="menu" aria-label={isMenuOpen ? t.ui.fermer : t.ui.ouvrir}>
+            {isMenuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+          </button>
         </div>
-
-        <button className="mobile-menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <FaTimes /> : <FaBars />}
-        </button>
       </div>
     </header>
   );

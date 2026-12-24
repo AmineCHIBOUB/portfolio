@@ -1,7 +1,9 @@
 import React from 'react';
+import { useLangue } from '../../lib/langue.jsx';
 import './ProjectCard.css';
 
 const ProjectCard = ({ project }) => {
+  const { ui } = useLangue().t;
   return (
     <div className="project-card card">
       {/* Colonne gauche : poste, entreprise, dates et compétences */}
@@ -14,7 +16,7 @@ const ProjectCard = ({ project }) => {
         </div>
 
         <div className="project-stack">
-          <h4>Compétences</h4>
+          <h4>{ui.competences}</h4>
           <div className="stack-tags">
             {project.stack.map((tech, index) => (
               <span key={index} className="badge">{tech}</span>
@@ -28,7 +30,7 @@ const ProjectCard = ({ project }) => {
         <p className="project-context">{project.context}</p>
 
         <div className="project-missions">
-          <h4>Missions</h4>
+          <h4>{ui.missions}</h4>
           <ul>
             {project.missions.map((mission, index) => (
               <li key={index}>{mission}</li>
@@ -36,12 +38,6 @@ const ProjectCard = ({ project }) => {
           </ul>
         </div>
 
-        {project.result && (
-          <div className="project-result">
-            <h4>Résultat</h4>
-            <p className="result-highlight">{project.result}</p>
-          </div>
-        )}
       </div>
     </div>
   );

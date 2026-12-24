@@ -1,16 +1,35 @@
-# React + Vite
+# Portfolio d'Amine CHIBOUB
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**[chiboubamine.netlify.app](https://chiboubamine.netlify.app)** ([English version](https://chiboubamine.netlify.app/?lang=en))
 
-Currently, two official plugins are available:
+Mon parcours de consultant technico-fonctionnel ERP, et des applications à essayer.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Le portfolio](public/images/projets/portfolio.webp)
 
-## React Compiler
+## Contenu
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Deux langues, avec la langue dans l'adresse
+- Fiches de projet : le besoin, les fonctions, les choix techniques et le lien avec un ERP
+- CV à télécharger, sur une seule colonne pour être lu par les logiciels de recrutement
+- Clavier, lecteurs d'écran, téléphone, et animations coupées si l'appareil le demande
 
-## Expanding the ESLint configuration
+## Modifier
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Pour changer | Fichier |
+|---|---|
+| Textes en français, en anglais | `src/data/fr.js`, `src/data/en.js` |
+| Projets et liens | `src/data/projets.js` |
+| CV | `scripts/cv-textes.mjs`, puis `npm run cv` et enregistrer en PDF dans `public/cv/` |
+
+Dans `fr.js` et `en.js`, remplir `recherche` affiche en haut de la page ce que je cherche.
+
+## Lancer
+
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
+```
+
+React et Vite, sans bibliothèque d'interface. Netlify publie le site à chaque envoi sur `main`. Le formulaire passe par Formspree. Police Inter (OFL).

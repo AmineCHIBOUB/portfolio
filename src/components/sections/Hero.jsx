@@ -1,59 +1,36 @@
 import React from 'react';
-import { personalInfo } from '../../data/portfolioData';
-import { FaLinkedin, FaGithub, FaEnvelope, FaMapMarkerAlt, FaFileDownload } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaMapMarkerAlt, FaFileDownload } from 'react-icons/fa';
+import { github, linkedin } from '../../data/projets';
+import { useLangue } from '../../lib/langue.jsx';
 import Typewriter from '../ui/Typewriter';
 import './Hero.css';
 
 const Hero = () => {
+  const { t } = useLangue();
   return (
     <section id="hero" className="hero">
       <div className="container hero-container">
         <div className="hero-content">
-          <div className="hero-badge">
-            <span className="availability-pulse"></span>
-            Consultant ERP chez AeroDIODE · Master 2 MIAGE
-          </div>
-          
+          <p className="hero-badge"><span className="availability-pulse" aria-hidden="true"></span>{t.poste}</p>
           <h1 className="hero-name">
+            <span className="hero-lastname">Amine </span>
             <span className="hero-firstname">CHIBOUB</span>
-            <span className="hero-lastname">Amine</span>
           </h1>
-          
-          <h2 className="hero-status">{personalInfo.status}</h2>
-          
-          <div className="hero-titles">
-            <Typewriter words={personalInfo.titles} />
-          </div>
-
-          <div className="hero-location">
-            <FaMapMarkerAlt /> {personalInfo.location} • {personalInfo.mobility}
-          </div>
-
-          <div className="hero-contact-info">
-            <a href={`mailto:${personalInfo.email}`} className="hero-contact-item">
-              <FaEnvelope /> {personalInfo.email}
-            </a>
-          </div>
-
+          <p className="hero-status">{t.metier}</p>
+          <p className="hero-titles"><Typewriter key={t.code} words={t.machine} /></p>
+          <p className="hero-pitch">{t.accroche}</p>
+          {t.recherche && <p className="hero-recherche">{t.recherche}</p>}
+          <p className="hero-location"><FaMapMarkerAlt aria-hidden="true" /> <span>{t.lieu}. {t.contact.mobilite} : {t.mobilite}</span></p>
           <div className="hero-actions">
-            <a href="#contact" className="btn btn-primary">Me contacter</a>
-            {personalInfo.cv && (
-              <a href={personalInfo.cv} download className="btn btn-outline">
-                <FaFileDownload /> Mon CV
-              </a>
-            )}
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              <FaLinkedin /> LinkedIn
-            </a>
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              <FaGithub /> GitHub
-            </a>
+            <a href="#contact" className="btn btn-primary">{t.ui.contacter}</a>
+            <a href={t.cv} download className="btn btn-outline"><FaFileDownload aria-hidden="true" /> {t.ui.cv}</a>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-outline"><FaLinkedin aria-hidden="true" /> LinkedIn</a>
+            <a href={github} target="_blank" rel="noopener noreferrer" className="btn btn-outline"><FaGithub aria-hidden="true" /> GitHub</a>
           </div>
         </div>
-
         <div className="hero-image">
           <div className="profile-photo-container">
-            <img src="/images/profile.jpg" alt="CHIBOUB Amine" className="profile-photo" />
+            <img src="/images/profile.jpg" alt={t.ui.photo} width="400" height="400" fetchPriority="high" className="profile-photo" />
           </div>
         </div>
       </div>

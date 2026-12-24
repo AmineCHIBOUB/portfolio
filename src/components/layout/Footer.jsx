@@ -1,47 +1,29 @@
 import React from 'react';
-import { personalInfo } from '../../data/portfolioData';
-import { FaLinkedin, FaGithub, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { email } from '../../data/coordonnees';
+import { useLangue } from '../../lib/langue.jsx';
+import Social from './Social';
 import './Footer.css';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
+  const { t } = useLangue();
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-content">
           <div className="footer-info">
-            <h3 className="footer-name">{personalInfo.name}</h3>
-            <p className="footer-status">{personalInfo.status}</p>
+            <p className="footer-name">Amine CHIBOUB</p>
+            <p className="footer-status">{t.metier}</p>
           </div>
-
           <div className="footer-contact">
-            <div className="footer-contact-item">
-              <FaEnvelope />
-              <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
-            </div>
-            <div className="footer-contact-item">
-              <FaMapMarkerAlt />
-              <span>{personalInfo.location}</span>
-            </div>
+            <div className="footer-contact-item"><FaEnvelope aria-hidden="true" /><a href={`mailto:${email}`}>{email}</a></div>
+            <div className="footer-contact-item"><FaMapMarkerAlt aria-hidden="true" /><span>{t.lieu}</span></div>
           </div>
-
-          <div className="footer-social">
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
-              <FaLinkedin />
-            </a>
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
-              <FaGithub />
-            </a>
-            <a href={`mailto:${personalInfo.email}`}>
-              <FaEnvelope />
-            </a>
-          </div>
+          <Social className="footer-social" />
         </div>
-
         <div className="footer-bottom">
-          <p>&copy; {currentYear} {personalInfo.name}.</p>
-          <p className="footer-availability">{personalInfo.availability}</p>
+          <p>&copy; {new Date().getFullYear()} Amine CHIBOUB</p>
+          <a href={t.cv} download>{t.ui.cv}</a>
         </div>
       </div>
     </footer>

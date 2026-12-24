@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import './styles/global.css';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Stats from './components/sections/Stats';
@@ -13,40 +12,38 @@ import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Background from './components/layout/Background';
 import ScrollExtras from './components/layout/ScrollExtras';
+import { useLangue } from './lib/langue.jsx';
 
 const App = () => {
+  const { t } = useLangue();
+
+  // Apparition au défilement
   useEffect(() => {
-    // Animation au scroll
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-in');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('animate-in');
+        observer.unobserve(entry.target);
+      }),
+      { threshold: 0.05, rootMargin: '0px 0px -40px 0px' }
     );
-
-    document.querySelectorAll('section, .card, .skill-category, .project-card, .timeline-item').forEach((el) => {
-      observer.observe(el);
-    });
-
+    document.querySelectorAll('.card, .skill-category, .timeline-item').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
   return (
     <div className="app">
+      <a className="skip-link" href="#contenu">{t.ui.contenu}</a>
       <Background />
       <ScrollExtras />
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <Hero />
         <About />
         <Stats />
-        <Method />
         <Projects />
         <Realisations />
+        <Method />
         <Skills />
         <Journey />
         <Contact />

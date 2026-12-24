@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { FaChevronUp, FaChevronDown } from 'react-icons/fa';
-import { projects } from '../../data/portfolioData';
+import { useLangue } from '../../lib/langue.jsx';
 import ProjectCard from '../ui/ProjectCard';
 import './Projects.css';
 
@@ -9,6 +9,8 @@ const ANIMATION_MS = 700;
 // Expériences présentées comme un paquet de cartes : la carte du dessus est lisible,
 // les suivantes dépassent derrière. Les flèches font tourner le paquet.
 const Projects = () => {
+  const { t } = useLangue();
+  const projects = t.experiences.liste;
   const [order, setOrder] = useState(projects.map((_, i) => i));
   const [moving, setMoving] = useState(null); // { index, direction: 'out' | 'in' }
 
@@ -66,10 +68,10 @@ const Projects = () => {
   return (
     <section id="projects" className="projects">
       <div className="container">
-        <h2 className="section-title">Expériences professionnelles</h2>
+        <h2 className="section-title">{t.experiences.titre}</h2>
 
         <div className="deck-layout">
-          <div className="deck" tabIndex={0} onKeyDown={onKeyDown} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-roledescription="carrousel" aria-label="Expériences professionnelles">
+          <div className="deck" tabIndex={0} role="group" onKeyDown={onKeyDown} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-label={t.experiences.titre}>
             {projects.map((project, index) => {
               const depth = order.indexOf(index);
               const anim = moving?.index === index ? `deck-${moving.direction}` : '';
@@ -87,13 +89,13 @@ const Projects = () => {
           </div>
 
           <div className="deck-controls">
-            <button type="button" className="deck-arrow" onClick={previous} aria-label="Expérience précédente">
+            <button type="button" className="deck-arrow" onClick={previous} aria-label={t.ui.precedent}>
               <FaChevronUp />
             </button>
-            <span className="deck-counter">
+            <span className="deck-counter" aria-live="polite">
               {current + 1} / {projects.length}
             </span>
-            <button type="button" className="deck-arrow" onClick={next} aria-label="Expérience suivante">
+            <button type="button" className="deck-arrow" onClick={next} aria-label={t.ui.suivant}>
               <FaChevronDown />
             </button>
           </div>
@@ -105,6 +107,7 @@ const Projects = () => {
               key={project.id}
               type="button"
               className={`deck-step${index === current ? ' active' : ''}`}
+              aria-current={index === current ? 'true' : undefined}
               onClick={() => goTo(index)}
             >
               <span className="deck-step-company">{project.company}</span>

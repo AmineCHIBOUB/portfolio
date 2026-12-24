@@ -1,185 +1,115 @@
-/* Carrousel : toutes les cartes sur une ligne, défilement horizontal avec aimantation */
-.realisations-carousel {
-  position: relative;
-}
+.realisations-note { color: var(--text-muted); margin-bottom: var(--spacing-lg); }
 
-.realisations-track {
-  display: flex;
-  align-items: stretch;
-  gap: var(--spacing-lg);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: var(--spacing-sm) 2px var(--spacing-md);
-  scrollbar-width: none;
+.filtres { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin-bottom: var(--spacing-lg); }
+.filtres button {
+  min-height: 42px;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
 }
+.filtres button:hover { border-color: var(--accent-primary); }
+.filtres button span { color: var(--text-muted); }
+.filtres [aria-pressed='true'] { border-color: #fff; background: #fff; color: #0a0a0a; }
+.filtres [aria-pressed='true'] span { color: #4b5563; }
 
-.realisations-track::-webkit-scrollbar {
-  display: none;
-}
-
-/* Sélecteur renforcé : le style global .card impose height: 100%, ce qui empêche
-   les cartes de s'étirer à la hauteur de la plus grande */
-.realisations-track > .realisation-card {
-  flex: 0 0 calc((100% - 2 * var(--spacing-lg)) / 3);
-  scroll-snap-align: start;
-  height: auto;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-}
-
-.realisations-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-md);
-}
-
-.realisations-head .btn {
-  font-family: inherit;
-}
-
-.realisations-note {
-  color: var(--text-muted);
-  margin-bottom: var(--spacing-lg);
-}
-
-/* « Voir les projets » : les cartes passent à la ligne au lieu de défiler */
-.realisations-track.en-grille {
-  flex-wrap: wrap;
-  overflow: visible;
-}
+.realisations-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); }
+.realisation-card { display: flex; flex-direction: column; gap: var(--spacing-md); height: auto; padding: var(--spacing-lg); }
+.realisation-card[hidden] { display: none; }
 
 /* Capture d'écran sur toute la largeur de la carte */
 .realisation-visuel {
-  margin: calc(-1 * var(--spacing-xl)) calc(-1 * var(--spacing-xl)) 0;
+  margin: calc(-1 * var(--spacing-lg)) calc(-1 * var(--spacing-lg)) 0;
+  padding: 0;
   aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--accent-glow);
+  cursor: pointer;
+}
+.realisation-visuel img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.realisation-visuel:hover img { transform: scale(1.03); }
+.realisation-title { font-size: 1.25rem; font-weight: 700; }
+.realisation-text { flex-grow: 1; color: var(--text-secondary); }
+.realisation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); }
+.realisation-actions .btn { padding: 0.6rem 1.15rem; white-space: nowrap; }
+.realisation-type { color: var(--text-muted); }
+.realisation-details {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-texte);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Fiche détaillée */
+.fiche {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-xl);
+  background: #121418;
+  color: var(--text-primary);
+}
+.fiche::backdrop { background: rgba(0, 0, 0, 0.75); }
+.fiche img { display: block; width: 100%; height: auto; }
+.fiche-contenu { position: relative; }
+.fiche-fermer {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 1;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  border-bottom: 1px solid var(--border-color);
-  background: var(--accent-glow);
-  color: var(--accent-secondary);
-  font-size: 3rem;
-}
-
-.realisation-visuel img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.realisation-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.realisation-text {
-  color: var(--text-secondary);
-  flex-grow: 1;
-}
-
-/* Badges et bouton calés en bas : même position sur toutes les cartes */
-.realisation-card .stack-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-end;
-  gap: var(--spacing-xs);
-  margin-top: auto;
-}
-
-.realisation-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-sm);
-  min-height: 3rem;
-}
-
-.realisation-actions .btn {
-  padding: 0.65rem 1.2rem;
-  white-space: nowrap;
-}
-
-.realisation-type {
-  margin-right: auto;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-/* Flèches et points de navigation */
-.carousel-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-md);
-}
-
-.carousel-arrow {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: var(--accent-secondary);
-  border: 1px solid var(--accent-primary);
-  cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
-}
-
-.carousel-arrow:hover:not(:disabled) {
-  background: var(--accent-glow);
-}
-
-.carousel-arrow:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.carousel-dots {
-  display: flex;
-  gap: 8px;
-}
-
-.carousel-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  margin: 12px 12px -56px 0;
   border: 0;
-  background: var(--text-secondary);
-  opacity: 0.35;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 1.1rem;
   cursor: pointer;
-  transition: width 0.25s, opacity 0.25s;
+}
+.fiche-texte { padding: var(--spacing-xl); }
+.fiche h3 { margin-bottom: var(--spacing-sm); font-size: 1.75rem; letter-spacing: -0.02em; }
+.fiche h4 { margin: var(--spacing-lg) 0 0.35rem; font-size: 1.05rem; }
+.fiche p, .fiche-liste { color: var(--text-secondary); }
+.fiche-liste { padding-left: 1.2rem; }
+.fiche-liste li + li { margin-top: 0.35rem; }
+.fiche-erp { margin-top: var(--spacing-lg); padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); background: #10284d; }
+.fiche-erp h4 { margin-top: 0; }
+.fiche .realisation-actions { margin-top: var(--spacing-xl); }
+
+@media (max-width: 1080px) {
+  .realisations-grille { grid-template-columns: repeat(2, 1fr); }
 }
 
-.carousel-dot.active {
-  width: 24px;
-  opacity: 1;
-  background: var(--accent-primary);
-}
-
-@media (max-width: 1024px) {
-  .realisations-track > .realisation-card {
-    flex-basis: calc((100% - var(--spacing-lg)) / 2);
+/* Sur téléphone, les cartes défilent sur le côté : la page reste courte */
+@media (max-width: 680px) {
+  .realisations-grille {
+    display: flex;
+    margin-inline: -5vw;
+    padding: 0 5vw var(--spacing-sm);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5vw;
   }
-}
-
-@media (max-width: 640px) {
-  .realisations-track > .realisation-card {
-    flex-basis: 85%;
-  }
-
-  .realisations-track.en-grille > .realisation-card {
-    flex-basis: 100%;
-  }
+  .realisation-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .fiche-texte { padding: var(--spacing-lg); }
 }
