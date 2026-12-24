@@ -285,6 +285,7 @@ export const realisations = [
     title: "Portfolio",
     description: "Ce site : présentation de mon parcours, déployé automatiquement sur Netlify à chaque mise à jour.",
     stack: ["React", "Vite", "Netlify"],
+    image: "/images/projets/portfolio.webp",
     type: "Vous y êtes",
     repo: "https://github.com/AmineCHIBOUB/portfolio"
   }
