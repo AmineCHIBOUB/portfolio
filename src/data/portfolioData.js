@@ -267,19 +267,20 @@ export const realisations = [
     repo: "https://github.com/AmineCHIBOUB/Ruby1-master"
   },
   {
+    title: "GeoRDV",
+    description: "Rendez-vous sur une carte : invitation par lien, trajet et heure de départ, lieu équitable pour tous. Existe aussi en application Android.",
+    stack: ["React", "Leaflet", "Android", "Java"],
+    image: "/images/projets/geordv.webp",
+    site: "https://geordv-demo.onrender.com",
+    repo: "https://github.com/AmineCHIBOUB/rendez-vous-geolocalises"
+  },
+  {
     title: "Cursus",
     description: "Gestion d'un organisme de formation : sessions, inscriptions, liste d'attente automatique et attestations PDF.",
     stack: ["Java", "JavaFX", "JUnit"],
     image: "/images/projets/cursus.webp",
     type: "Logiciel de bureau",
     repo: "https://github.com/AmineCHIBOUB/formation-management"
-  },
-  {
-    title: "GeoRDV",
-    description: "Application Android d'invitation à des rendez-vous par SMS avec la position GPS : réponses, itinéraire, historique et rappels.",
-    stack: ["Android", "Java", "SQLite"],
-    type: "Application Android",
-    repo: "https://github.com/AmineCHIBOUB/rendez-vous-geolocalises"
   },
   {
     title: "Portfolio",
