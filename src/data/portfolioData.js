@@ -216,7 +216,7 @@ export const method = [
 ];
 
 // Projets personnels. `site` : démonstration en ligne, `repo` : code public,
-// `type` : précision affichée quand il n'y a pas de site à ouvrir.
+// `telechargement` : logiciel à installer, `type` : précision affichée quand il n'y a pas de site à ouvrir.
 export const realisations = [
   {
     title: "Gestion RH",
@@ -276,10 +276,10 @@ export const realisations = [
   },
   {
     title: "Cursus",
-    description: "Gestion d'un organisme de formation : sessions, inscriptions, liste d'attente automatique et attestations PDF.",
+    description: "Gestion d'un organisme de formation : sessions, inscriptions, liste d'attente automatique et attestations PDF. Logiciel Windows, 30 Mo.",
     stack: ["Java", "JavaFX", "JUnit"],
     image: "/images/projets/cursus.webp",
-    type: "Logiciel de bureau",
+    telechargement: "https://github.com/AmineCHIBOUB/formation-management/releases/latest/download/Cursus-Windows.zip",
     repo: "https://github.com/AmineCHIBOUB/formation-management"
   },
   {

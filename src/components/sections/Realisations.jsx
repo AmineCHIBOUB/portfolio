@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FaGithub, FaCode, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaThLarge } from 'react-icons/fa';
+import { FaGithub, FaCode, FaChevronLeft, FaChevronRight, FaDownload, FaExternalLinkAlt, FaThLarge } from 'react-icons/fa';
 import { realisations } from '../../data/portfolioData';
 import './Realisations.css';
 
@@ -73,6 +73,10 @@ const Realisations = () => {
                   {item.site ? (
                     <a href={item.site} target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label={`Voir le site ${item.title}`}>
                       <FaExternalLinkAlt /> Voir le site
+                    </a>
+                  ) : item.telechargement ? (
+                    <a href={item.telechargement} className="btn btn-primary" aria-label={`Télécharger ${item.title} pour Windows`}>
+                      <FaDownload /> Télécharger
                     </a>
                   ) : (
                     <span className="realisation-type">{item.type}</span>
