@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FaGithub, FaCode, FaChevronLeft, FaChevronRight, FaLock } from 'react-icons/fa';
+import { FaGithub, FaCode, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaThLarge } from 'react-icons/fa';
 import { realisations } from '../../data/portfolioData';
 import './Realisations.css';
 
 const Realisations = () => {
   const trackRef = useRef(null);
   const [active, setActive] = useState(0);
+  const [all, setAll] = useState(false); // false : carrousel, true : tous les projets en grille
   const [edges, setEdges] = useState({ start: true, end: false });
 
   // Met à jour le point actif et l'état des flèches pendant le défilement
@@ -25,7 +26,7 @@ const Realisations = () => {
     onScroll();
     window.addEventListener('resize', onScroll);
     return () => window.removeEventListener('resize', onScroll);
-  }, []);
+  }, [all]);
 
   const goTo = (index) => {
     const card = trackRef.current?.children[index];
@@ -40,13 +41,27 @@ const Realisations = () => {
   return (
     <section id="realisations" className="realisations">
       <div className="container">
-        <h2 className="section-title">Réalisations</h2>
+        <div className="realisations-head">
+          <h2 className="section-title">Réalisations</h2>
+          <button type="button" className="btn btn-outline" onClick={() => setAll(!all)} aria-expanded={all} aria-controls="liste-projets">
+            <FaThLarge /> {all ? 'Réduire' : `Voir les ${realisations.length} projets`}
+          </button>
+        </div>
+        <p className="realisations-note">
+          Les sites sont des démonstrations avec des données fictives. Le premier chargement peut prendre une minute.
+        </p>
 
         <div className="realisations-carousel">
-          <div className="realisations-track" ref={trackRef} onScroll={onScroll}>
+          <div id="liste-projets" className={`realisations-track${all ? ' en-grille' : ''}`} ref={trackRef} onScroll={onScroll}>
             {realisations.map((item) => (
               <article key={item.title} className="realisation-card card">
-                <div className="realisation-icon"><FaCode /></div>
+                <div className="realisation-visuel">
+                  {item.image ? (
+                    <img src={item.image} alt={`Écran de l'application ${item.title}`} width="960" height="600" loading="lazy" />
+                  ) : (
+                    <FaCode aria-hidden="true" />
+                  )}
+                </div>
                 <h3 className="realisation-title">{item.title}</h3>
                 <p className="realisation-text">{item.description}</p>
                 <div className="stack-tags">
@@ -54,20 +69,25 @@ const Realisations = () => {
                     <span key={tech} className="badge">{tech}</span>
                   ))}
                 </div>
-                {item.repo ? (
-                  <a href={item.repo} target="_blank" rel="noopener noreferrer" className="btn btn-outline realisation-link">
-                    <FaGithub /> Voir le code
-                  </a>
-                ) : (
-                  <span className="btn btn-outline realisation-link realisation-private">
-                    <FaLock /> Code privé
-                  </span>
-                )}
+                <div className="realisation-actions">
+                  {item.site ? (
+                    <a href={item.site} target="_blank" rel="noopener noreferrer" className="btn btn-primary" aria-label={`Voir le site ${item.title}`}>
+                      <FaExternalLinkAlt /> Voir le site
+                    </a>
+                  ) : (
+                    <span className="realisation-type">{item.type}</span>
+                  )}
+                  {item.repo && (
+                    <a href={item.repo} target="_blank" rel="noopener noreferrer" className="btn btn-outline" aria-label={`Voir le code de ${item.title}`}>
+                      <FaGithub /> Code
+                    </a>
+                  )}
+                </div>
               </article>
             ))}
           </div>
 
-          <div className="carousel-nav">
+          {!all && <div className="carousel-nav">
             <button type="button" className="carousel-arrow" onClick={() => scrollBy(-1)} disabled={edges.start} aria-label="Projets précédents">
               <FaChevronLeft />
             </button>
@@ -85,7 +105,7 @@ const Realisations = () => {
             <button type="button" className="carousel-arrow" onClick={() => scrollBy(1)} disabled={edges.end} aria-label="Projets suivants">
               <FaChevronRight />
             </button>
-          </div>
+          </div>}
         </div>
       </div>
     </section>

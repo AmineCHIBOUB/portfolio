@@ -215,54 +215,77 @@ export const method = [
   { step: "Formation", text: "Documentation, démonstrations et accompagnement des utilisateurs" }
 ];
 
-// Projets personnels publiés sur GitHub
+// Projets personnels. `site` : démonstration en ligne, `repo` : code public,
+// `type` : précision affichée quand il n'y a pas de site à ouvrir.
 export const realisations = [
-  {
-    title: "Gestion de chantier",
-    description: "Application de gestion de chantiers : équipes, affectations, pointage, congés et habilitations, avec une API sécurisée par jeton JWT.",
-    stack: ["Laravel", "React", "MySQL", "JWT"],
-    repo: "https://github.com/AmineCHIBOUB/gestion-chantier"
-  },
   {
     title: "Gestion RH",
     description: "Application RH avec espaces administrateur, RH et employé : congés, pointage, bulletins de paie en PDF et rapports.",
-    stack: ["Laravel", "Angular", "MySQL", "Sanctum"],
+    stack: ["Laravel", "Angular", "MySQL"],
+    image: "/images/projets/gestion-rh.webp",
+    site: "https://gestion-rh-demo.onrender.com",
     repo: "https://github.com/AmineCHIBOUB/-gestion-RH-"
   },
   {
-    title: "Instaclone",
-    description: "Réseau social de photos inspiré d'Instagram, en temps réel : publications avec filtres, stories, j'aime, commentaires, abonnements, notifications et messages privés.",
-    stack: ["React", "Firebase", "Material UI", "Vite"],
-    repo: null
+    title: "Gestion de chantier",
+    description: "Suivi de chantiers pour le BTP : planning, affectations sans conflit, tâches, budget, pointage, congés et carte des chantiers.",
+    stack: ["Laravel", "React", "MySQL", "JWT"],
+    image: "/images/projets/gestion-chantier.webp",
+    site: "https://gestion-chantier-demo.onrender.com",
+    repo: "https://github.com/AmineCHIBOUB/gestion-chantier"
   },
   {
-    title: "YouMusic",
-    description: "Application de partage de musique : catalogue avec lecteur YouTube, favoris, playlists, droits par propriétaire et back-office d'administration. Tests automatisés et CI.",
-    stack: ["Symfony", "Doctrine", "Twig", "EasyAdmin"],
-    repo: "https://github.com/AmineCHIBOUB/symfony-main"
-  },
-  {
-    title: "SushiProjet",
-    description: "Site de commande en ligne et back-office de restaurant : gestion des stocks, factures avec TVA, tableau de bord du chiffre d'affaires et export CSV.",
-    stack: ["Java EE", "Servlets", "JSP", "Bootstrap"],
+    title: "Tapis Rond",
+    description: "Restaurant de sushis fictif : commande et réservation en ligne, cuisine en direct, stocks et tableau de bord des ventes.",
+    stack: ["Java", "Servlets", "JSP", "Tomcat"],
+    image: "/images/projets/tapis-rond.webp",
+    site: "https://sushi-demo-7x40.onrender.com",
     repo: "https://github.com/AmineCHIBOUB/SushiProjet"
   },
   {
-    title: "Formation Management",
-    description: "Gestion d'un centre de formation : sessions, inscriptions et liste d'attente automatique, avec les patterns Singleton, Factory, State et Observer.",
+    title: "YouMusic",
+    description: "Partage de musique : lecteur YouTube permanent, playlists, favoris, commentaires et espace d'administration.",
+    stack: ["Symfony", "Doctrine", "Twig"],
+    image: "/images/projets/youmusic.webp",
+    site: "https://youmusic-demo.onrender.com",
+    repo: "https://github.com/AmineCHIBOUB/symfony-main"
+  },
+  {
+    title: "Palabre",
+    description: "Messagerie et partage de photos en temps réel : conversations privées et de groupe, stories, j'aime et commentaires.",
+    stack: ["React", "Firebase", "Vite"],
+    image: "/images/projets/palabre.webp",
+    site: "https://palabre-demo.onrender.com",
+    repo: null // dépôt privé pour l'instant : mettre son adresse ici s'il devient public
+  },
+  {
+    title: "Pesée",
+    description: "Suivi du poids et des pas : moyenne sur 7 jours, objectif, calendrier d'activité, import et export CSV.",
+    stack: ["Ruby on Rails", "SQLite"],
+    image: "/images/projets/pesee.webp",
+    site: "https://pesee-demo.onrender.com",
+    repo: "https://github.com/AmineCHIBOUB/Ruby1-master"
+  },
+  {
+    title: "Cursus",
+    description: "Gestion d'un organisme de formation : sessions, inscriptions, liste d'attente automatique et attestations PDF.",
     stack: ["Java", "JavaFX", "JUnit"],
+    image: "/images/projets/cursus.webp",
+    type: "Logiciel de bureau",
     repo: "https://github.com/AmineCHIBOUB/formation-management"
   },
   {
     title: "GeoRDV",
     description: "Application Android d'invitation à des rendez-vous par SMS avec la position GPS : réponses, itinéraire, historique et rappels.",
     stack: ["Android", "Java", "SQLite"],
+    type: "Application Android",
     repo: "https://github.com/AmineCHIBOUB/rendez-vous-geolocalises"
   },
   {
     title: "Portfolio",
     description: "Ce site : présentation de mon parcours, déployé automatiquement sur Netlify à chaque mise à jour.",
     stack: ["React", "Vite", "Netlify"],
+    type: "Vous y êtes",
     repo: "https://github.com/AmineCHIBOUB/portfolio"
   }
 ];
